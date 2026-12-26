@@ -2,8 +2,10 @@ locals {
   required_apis = toset([
     "aiplatform.googleapis.com",
     "artifactregistry.googleapis.com",
+    "cloudbuild.googleapis.com",
     "cloudscheduler.googleapis.com",
     "compute.googleapis.com",
+    "dns.googleapis.com",
     "firestore.googleapis.com",
     "iam.googleapis.com",
     "iamcredentials.googleapis.com",
@@ -57,6 +59,7 @@ module "cloud_run_iap" {
   project_number          = var.project_number
   region                  = var.region
   domain_name             = var.domain_name
+  dns_zone_name           = var.dns_zone_name
   github_org              = var.github_org
   portal_image            = var.portal_image
   agents_image            = var.agents_image

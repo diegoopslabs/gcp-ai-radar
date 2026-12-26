@@ -1,3 +1,14 @@
+terraform {
+  required_providers {
+    google = {
+      source = "hashicorp/google"
+    }
+    google-beta = {
+      source = "hashicorp/google-beta"
+    }
+  }
+}
+
 variable "project_id" {
   type = string
 }
@@ -12,6 +23,11 @@ variable "region" {
 
 variable "domain_name" {
   type = string
+}
+
+variable "dns_zone_name" {
+  type    = string
+  default = ""
 }
 
 variable "github_org" {
@@ -44,6 +60,13 @@ variable "iap_oauth_client_secret" {
   type      = string
   sensitive = true
   default   = ""
+}
+
+# Provision the Google-managed IAP service identity so it can invoke the private Cloud Run portal
+resource "google_project_service_identity" "iap" {
+  provider = google-beta
+  project  = var.project_id
+  service  = "iap.googleapis.com"
 }
 
 # Artifact Registry repository for Portal and ADK Agent images
@@ -98,10 +121,11 @@ resource "google_project_iam_member" "agents_roles" {
 
 # Cloud Run Service: Next.js Portal (ingress restricted strictly to Load Balancer + IAP)
 resource "google_cloud_run_v2_service" "portal" {
-  project  = var.project_id
-  location = var.region
-  name     = "gcp-ai-radar-portal"
-  ingress  = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+  project             = var.project_id
+  location            = var.region
+  name                = "gcp-ai-radar-portal"
+  ingress             = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+  deletion_protection = false
 
   template {
     service_account = google_service_account.portal.email
@@ -167,12 +191,22 @@ resource "google_cloud_run_v2_service" "portal" {
   ]
 }
 
-# Cloud Run Service: Python ADK Agents Worker (invoked only via Pub/Sub OIDC push)
-resource "google_cloud_run_v2_service" "agents" {
+# Allow the IAP service agent to invoke the private Cloud Run portal behind the Load Balancer
+resource "google_cloud_run_v2_service_iam_member" "iap_invokes_portal" {
   project  = var.project_id
   location = var.region
-  name     = "gcp-ai-radar-agents"
-  ingress  = "INGRESS_TRAFFIC_INTERNAL_ONLY"
+  name     = google_cloud_run_v2_service.portal.name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_project_service_identity.iap.email}"
+}
+
+# Cloud Run Service: Python ADK Agents Worker (IAM-authenticated, invoked only via Pub/Sub OIDC push)
+resource "google_cloud_run_v2_service" "agents" {
+  project             = var.project_id
+  location            = var.region
+  name                = "gcp-ai-radar-agents"
+  ingress             = "INGRESS_TRAFFIC_ALL"
+  deletion_protection = false
 
   template {
     service_account = google_service_account.agents.email
@@ -231,6 +265,17 @@ resource "google_compute_global_address" "portal" {
   name    = "gcp-ai-radar-portal-ip"
 }
 
+resource "google_dns_record_set" "portal_a" {
+  count = var.dns_zone_name != "" ? 1 : 0
+
+  project      = var.project_id
+  managed_zone = var.dns_zone_name
+  name         = "${trimsuffix(var.domain_name, ".")}."
+  type         = "A"
+  ttl          = 300
+  rrdatas      = [google_compute_global_address.portal.address]
+}
+
 resource "google_compute_region_network_endpoint_group" "portal_neg" {
   project               = var.project_id
   name                  = "gcp-ai-radar-portal-neg"
@@ -254,8 +299,8 @@ resource "google_compute_backend_service" "portal" {
 
   iap {
     enabled              = true
-    oauth2_client_id     = var.iap_oauth_client_id
-    oauth2_client_secret = var.iap_oauth_client_secret
+    oauth2_client_id     = var.iap_oauth_client_id != "" ? var.iap_oauth_client_id : null
+    oauth2_client_secret = var.iap_oauth_client_secret != "" ? var.iap_oauth_client_secret : null
   }
 }
 
@@ -297,6 +342,34 @@ resource "google_compute_global_forwarding_rule" "portal_https" {
   load_balancing_scheme = "EXTERNAL_MANAGED"
   port_range            = "443"
   target                = google_compute_target_https_proxy.portal.id
+  ip_address            = google_compute_global_address.portal.id
+}
+
+# HTTP -> HTTPS permanent redirect on port 80
+resource "google_compute_url_map" "portal_http_redirect" {
+  project = var.project_id
+  name    = "gcp-ai-radar-portal-http-redirect"
+
+  default_url_redirect {
+    https_redirect         = true
+    redirect_response_code = "MOVED_PERMANENTLY_DEFAULT"
+    strip_query            = false
+  }
+}
+
+resource "google_compute_target_http_proxy" "portal_http" {
+  project = var.project_id
+  name    = "gcp-ai-radar-portal-http-proxy"
+  url_map = google_compute_url_map.portal_http_redirect.id
+}
+
+resource "google_compute_global_forwarding_rule" "portal_http" {
+  project               = var.project_id
+  name                  = "gcp-ai-radar-portal-http-rule"
+  ip_protocol           = "TCP"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+  port_range            = "80"
+  target                = google_compute_target_http_proxy.portal_http.id
   ip_address            = google_compute_global_address.portal.id
 }
 

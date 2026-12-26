@@ -25,6 +25,12 @@ variable "domain_name" {
   type        = string
 }
 
+variable "dns_zone_name" {
+  description = "Optional Cloud DNS managed zone name in which to create an A record for domain_name."
+  type        = string
+  default     = ""
+}
+
 variable "github_org" {
   description = "GitHub organization or owner allowed to authenticate via Workload Identity Federation."
   type        = string
