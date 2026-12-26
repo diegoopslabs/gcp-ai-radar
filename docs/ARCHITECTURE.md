@@ -116,7 +116,7 @@ sequenceDiagram
 GCP AI Radar supports a dual-layer explicit approval model so external users can request access without exposing the private Cloud Run portal:
 
 1. **Public Intake (GitHub Pages → GitHub Issues)**:
-   - Visitors use the DeepMind-inspired site at `https://diegoopslabs.github.io/gcp-ai-radar/#request-access`.
+   - Visitors use the DeepMind-inspired site at `https://radar.gemini.kubedog.dev/#request-access`.
    - Submitting opens a structured GitHub Issue labeled `access-request` and `pending-approval`.
    - `.github/workflows/access-request-approval.yml` ensures only `@diegoopslabs` can apply `approved` or `denied` (automatically reverting unauthorized label attempts).
 2. **Internal Admin Queue (`/access` inside Portal)**:

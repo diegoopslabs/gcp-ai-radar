@@ -6,6 +6,7 @@ region             = "us-central1"
 firestore_location = "nam5"
 domain_name        = "ai-radar.example.com"
 dns_zone_name      = ""
+showcase_domain    = ""
 
 github_org  = "diegoopslabs"
 github_repo = "gcp-ai-radar"

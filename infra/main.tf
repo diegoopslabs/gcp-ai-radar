@@ -60,6 +60,8 @@ module "cloud_run_iap" {
   region                  = var.region
   domain_name             = var.domain_name
   dns_zone_name           = var.dns_zone_name
+  showcase_domain         = var.showcase_domain
+  showcase_cname_target   = var.showcase_cname_target
   github_org              = var.github_org
   portal_image            = var.portal_image
   agents_image            = var.agents_image

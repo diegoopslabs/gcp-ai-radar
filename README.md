@@ -2,7 +2,7 @@
 
 > **Autonomous Research-to-Production on Google Cloud** — Curating Google AI releases, agentic protocols (`MCP`, `A2A`, `ADK`, `Memory`, `RAG`), and `Cloud Run` innovations into interactive Mermaid.js architecture blueprints and one-click GitHub + Terraform PoC repositories.
 
-- **Public DeepMind-Style Showcase & Access Request**: https://diegoopslabs.github.io/gcp-ai-radar/
+- **Public DeepMind-Style Showcase & Access Request**: https://radar.gemini.kubedog.dev
 - **Live IAP-Protected Developer Portal**: https://gemini.kubedog.dev *(requires explicit owner approval)*
 - **Deep-Dive Architecture & Runbooks**: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 
@@ -57,7 +57,7 @@ flowchart LR
 
 Access to **https://gemini.kubedog.dev** is strictly gated behind **Google Cloud Identity-Aware Proxy (IAP)** and is never auto-provisioned:
 
-1. Visit the public showcase at **https://diegoopslabs.github.io/gcp-ai-radar/#request-access** (or open a [Request Portal Access](https://github.com/diegoopslabs/gcp-ai-radar/issues/new?template=access-request.yml) issue directly).
+1. Visit the public showcase at **https://radar.gemini.kubedog.dev/#request-access** (or open a [Request Portal Access](https://github.com/diegoopslabs/gcp-ai-radar/issues/new?template=access-request.yml) issue directly).
 2. Submit your name, Google account email, organization/role, and intended use.
 3. `.github/workflows/access-request-approval.yml` tags the request as `pending-approval` and enforces that **only `@diegoopslabs`** can apply `approved` or `denied`.
 4. Authorized owners can also manage Firestore-backed requests inside the portal at **`https://gemini.kubedog.dev/access`**.

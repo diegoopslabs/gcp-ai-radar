@@ -31,6 +31,18 @@ variable "dns_zone_name" {
   default     = ""
 }
 
+variable "showcase_domain" {
+  description = "Optional subdomain for the public GitHub Pages showcase (creates a CNAME in dns_zone_name)."
+  type        = string
+  default     = ""
+}
+
+variable "showcase_cname_target" {
+  description = "Target hostname for the showcase CNAME record (e.g., diegoopslabs.github.io)."
+  type        = string
+  default     = "diegoopslabs.github.io"
+}
+
 variable "github_org" {
   description = "GitHub organization or owner allowed to authenticate via Workload Identity Federation."
   type        = string

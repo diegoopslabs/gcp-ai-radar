@@ -30,6 +30,16 @@ variable "dns_zone_name" {
   default = ""
 }
 
+variable "showcase_domain" {
+  type    = string
+  default = ""
+}
+
+variable "showcase_cname_target" {
+  type    = string
+  default = "diegoopslabs.github.io"
+}
+
 variable "github_org" {
   type = string
 }
@@ -274,6 +284,17 @@ resource "google_dns_record_set" "portal_a" {
   type         = "A"
   ttl          = 300
   rrdatas      = [google_compute_global_address.portal.address]
+}
+
+resource "google_dns_record_set" "showcase_cname" {
+  count = var.dns_zone_name != "" && var.showcase_domain != "" ? 1 : 0
+
+  project      = var.project_id
+  managed_zone = var.dns_zone_name
+  name         = "${trimsuffix(var.showcase_domain, ".")}."
+  type         = "CNAME"
+  ttl          = 300
+  rrdatas      = ["${trimsuffix(var.showcase_cname_target, ".")}."]
 }
 
 resource "google_compute_region_network_endpoint_group" "portal_neg" {
