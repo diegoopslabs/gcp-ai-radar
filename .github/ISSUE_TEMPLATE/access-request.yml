@@ -1,0 +1,49 @@
+name: Request Portal Access
+description: Request access to the IAP-protected GCP AI Radar portal (requires explicit owner approval).
+title: "[Access Request] "
+labels:
+  - access-request
+  - pending-approval
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Access to **https://gemini.kubedog.dev** is protected by Google Cloud Identity-Aware Proxy (IAP).
+        Every request starts as **Pending Approval** and requires explicit approval from `@diegoopslabs`.
+  - type: input
+    id: full_name
+    attributes:
+      label: Full Name
+      placeholder: Ada Lovelace
+    validations:
+      required: true
+  - type: input
+    id: google_email
+    attributes:
+      label: Google Account Email (for IAP)
+      description: The Google account you will use to sign in to gemini.kubedog.dev.
+      placeholder: you@organization.dev
+    validations:
+      required: true
+  - type: input
+    id: organization
+    attributes:
+      label: Team / Organization
+      placeholder: AI Platform Engineering
+    validations:
+      required: true
+  - type: input
+    id: github_handle
+    attributes:
+      label: GitHub Username
+      placeholder: octocat
+    validations:
+      required: false
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why are you requesting access?
+      description: Share which Google AI blueprints, ADK patterns, or PoCs you plan to explore.
+      placeholder: Evaluating MCP Cloud Run and A2A agent blueprints...
+    validations:
+      required: true

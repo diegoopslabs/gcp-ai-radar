@@ -153,3 +153,44 @@ dialog.radar-drawer::backdrop {
   display: block;
   margin-inline: auto;
 }
+
+/* DeepMind-inspired luminous editorial hero */
+.deepmind-hero {
+  background-image:
+    radial-gradient(
+      60% 55% at 18% 0%,
+      light-dark(rgba(26, 115, 232, 0.14), rgba(59, 130, 246, 0.24)),
+      transparent 70%
+    ),
+    radial-gradient(
+      45% 50% at 88% 12%,
+      light-dark(rgba(99, 102, 241, 0.12), rgba(129, 140, 248, 0.22)),
+      transparent 65%
+    ),
+    radial-gradient(
+      35% 45% at 55% 100%,
+      light-dark(rgba(6, 182, 212, 0.08), rgba(34, 211, 238, 0.14)),
+      transparent 70%
+    );
+}
+
+.deepmind-gradient-text {
+  background: linear-gradient(
+    95deg,
+    light-dark(#1a73e8, #60a5fa) 0%,
+    light-dark(#4f46e5, #818cf8) 52%,
+    light-dark(#0891b2, #22d3ee) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Validate inputs only after user interaction (:user-invalid / :user-valid) */
+.radar-field:user-invalid {
+  border-color: #d93025;
+}
+
+.radar-field:user-valid {
+  border-color: light-dark(#188038, #4ade80);
+}

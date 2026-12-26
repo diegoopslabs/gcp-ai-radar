@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      try {
+        var saved = localStorage.getItem("color-scheme");
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            saved === "light" || saved === "dark" ? saved : "dark light",
+          );
+        }
+      } catch (e) {}
+    </script>
+    <title>GCP AI Radar — Autonomous Google AI Blueprints &amp; PoC Factory</title>
+    <meta
+      name="description"
+      content="An IAP-protected Google Cloud developer portal powered by Google ADK agents, Mermaid.js blueprints, Terraform, and keyless OIDC GitHub Actions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Editorial Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="GCP AI Radar home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" opacity="0.35" />
+              <circle cx="12" cy="12" r="5" opacity="0.65" />
+              <circle cx="12" cy="12" r="1.8" fill="currentColor" />
+              <path d="M12 12 L18.5 5.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>GCP AI Radar</strong>
+            <span class="brand-org">diegoopslabs</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#idea">The Idea</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#patterns">Blueprints</a>
+          <a href="#request-access">Request Access</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            title="Toggle color theme"
+          >
+            <span class="theme-icon-to-dark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+              <span class="visually-hidden">Switch to dark theme</span>
+            </span>
+            <span class="theme-icon-to-light" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+              </svg>
+              <span class="visually-hidden">Switch to light theme</span>
+            </span>
+          </button>
+          <a
+            href="https://github.com/diegoopslabs/gcp-ai-radar"
+            target="_blank"
+            rel="noreferrer"
+            class="btn btn-ghost"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://gemini.kubedog.dev"
+            target="_blank"
+            rel="noreferrer"
+            class="btn btn-primary"
+          >
+            Open Portal
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- DeepMind-Inspired Luminous Hero -->
+      <section class="hero">
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Autonomous Research-to-Production on Google Cloud
+          </div>
+
+          <h1 class="hero-title">
+            Distilling Google AI breakthroughs into
+            <span class="gradient-text">deployable cloud architectures</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>GCP AI Radar</strong> pairs dual-tier Google ADK agents
+            (Gemini Flash + Gemini Pro) with Terraform, Identity-Aware Proxy,
+            and keyless GitHub Actions OIDC — turning daily Google AI, MCP, A2A,
+            and Cloud Run releases into interactive Mermaid.js blueprints and
+            one-click GitHub PoCs.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#request-access" class="btn btn-primary btn-lg">
+              Request Portal Access
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#architecture" class="btn btn-secondary btn-lg">
+              Explore Diagrams
+            </a>
+            <a
+              href="https://gemini.kubedog.dev"
+              target="_blank"
+              rel="noreferrer"
+              class="btn btn-ghost btn-lg"
+            >
+              gemini.kubedog.dev (IAP)
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-card">
+              <dt>Agent Pipeline</dt>
+              <dd>Google ADK (Flash &rarr; Pro)</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Live Endpoint</dt>
+              <dd>gemini.kubedog.dev</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Access Model</dt>
+              <dd>IAP + Owner Approval</dd>
+            </div>
+            <div class="metric-card">
+              <dt>Static Keys</dt>
+              <dd>Zero (100% OIDC WIF)</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- The Idea / Research-to-PoC Pillars -->
+      <section id="idea" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">The Idea</p>
+            <h2 class="section-title">
+              Closing the gap between AI announcements and working infrastructure
+            </h2>
+            <p class="section-lead">
+              New Google AI SDKs, agent protocols, and Cloud Run capabilities ship
+              every week. GCP AI Radar automates discovery, architectural
+              synthesis, and repository scaffolding so engineers spend their time
+              evaluating real running systems instead of reading release notes.
+            </p>
+          </div>
+
+          <div class="pillar-grid">
+            <article class="glass-card reveal">
+              <span class="pillar-num">01</span>
+              <h3>Scout &amp; Triage on Gemini Flash</h3>
+              <p>
+                Cloud Scheduler triggers an OIDC-authenticated Pub/Sub event daily.
+                The ADK <code>scout_agent</code> ingests Google Cloud AI,
+                Developers, and ADK release feeds, filtering noise and scoring
+                high-signal engineering items.
+              </p>
+            </article>
+
+            <article class="glass-card reveal">
+              <span class="pillar-num">02</span>
+              <h3>Synthesize Blueprints on Gemini Pro</h3>
+              <p>
+                The ADK <code>architect_agent</code> maps each candidate to
+                agentic patterns (<code>MCP</code>, <code>A2A</code>,
+                <code>ADK</code>, <code>Memory</code>, <code>Cloud Run</code>,
+                <code>RAG</code>), validates a Mermaid.js system diagram, and
+                persists structured metadata to Firestore.
+              </p>
+            </article>
+
+            <article class="glass-card reveal">
+              <span class="pillar-num">03</span>
+              <h3>One-Click Terraform PoC Factory</h3>
+              <p>
+                Inside the IAP-protected Next.js portal, engineers inspect the
+                architecture drawer and click
+                <strong>Trigger PoC in GitHub</strong> — instantiating a
+                template repo under <code>diegoopslabs/*</code>, committing
+                <code>poc-spec.json</code>, and dispatching keyless OIDC CI/CD.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Architecture Diagrams -->
+      <section id="architecture" class="section section-alt">
+        <div class="container">
+          <div class="section-head split-head reveal">
+            <div>
+              <p class="section-kicker">Interactive System Diagrams</p>
+              <h2 class="section-title">Designed for Zero-Trust Cloud Scale</h2>
+            </div>
+
+            <div
+              class="diagram-tabs"
+              role="tablist"
+              aria-label="Select architecture diagram"
+            >
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn is-active"
+                aria-selected="true"
+                data-diagram="platform"
+              >
+                Platform Architecture
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                aria-selected="false"
+                data-diagram="pipeline"
+              >
+                ADK Agent Pipeline
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                aria-selected="false"
+                data-diagram="approval"
+              >
+                Access Approval Gate
+              </button>
+            </div>
+          </div>
+
+          <p id="diagram-caption" class="diagram-caption">
+            End-to-end Google Cloud topology: Cloud DNS and External HTTPS Load
+            Balancer with IAP fronting the Cloud Run portal, backed by Firestore,
+            Secret Manager, Pub/Sub, Cloud Scheduler, and GitHub OIDC.
+          </p>
+
+          <div class="diagram-shell reveal">
+            <div class="diagram-toolbar">
+              <span id="diagram-badge" class="diagram-badge">
+                Mermaid.js &middot; Live Rendered
+              </span>
+              <div class="diagram-toolbar-actions">
+                <button type="button" id="toggle-source" class="btn-chip">
+                  View Source
+                </button>
+                <button type="button" id="copy-diagram" class="btn-chip">
+                  Copy Mermaid
+                </button>
+              </div>
+            </div>
+            <div
+              id="mermaid-stage"
+              class="mermaid-stage"
+              role="img"
+              aria-label="Interactive system architecture diagram"
+            >
+              <p class="diagram-loading">Rendering architecture diagram...</p>
+            </div>
+            <pre id="mermaid-source" class="mermaid-source" hidden><code></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Curated Agentic Patterns Preview -->
+      <section id="patterns" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Curated Blueprint Catalog</p>
+            <h2 class="section-title">What lives inside gemini.kubedog.dev</h2>
+            <p class="section-lead">
+              Every card pairs a real Google Cloud reference topology with
+              feasibility scoring, deploy-time estimates, and Terraform PoC
+              templates.
+            </p>
+          </div>
+
+          <div class="blueprint-grid">
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">MCP &middot; Cloud Run</span>
+                <span class="status status-ready">Ready</span>
+              </div>
+              <h3>Managed MCP Toolbox for BigQuery &amp; Cloud SQL</h3>
+              <p>
+                Streamable HTTP MCP endpoints on Cloud Run using IAM invoker
+                enforcement and Workload Identity instead of static DB keys.
+              </p>
+              <div class="bp-meta">8 min deploy &middot; High feasibility</div>
+            </article>
+
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">A2A &middot; ADK</span>
+                <span class="status status-new">New</span>
+              </div>
+              <h3>Multi-Agent Incident Triage Mesh with A2A</h3>
+              <p>
+                ADK coordinator discovering remote specialist agents via signed
+                Agent Cards with streaming SSE updates and rollback approval.
+              </p>
+              <div class="bp-meta">12 min deploy &middot; High feasibility</div>
+            </article>
+
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">ADK &middot; Pub/Sub</span>
+                <span class="status status-ready">Ready</span>
+              </div>
+              <h3>Scout-to-Architect SequentialAgent Pipeline</h3>
+              <p>
+                Scheduled dual-tier Gemini Flash + Pro curation pipeline with
+                dead-letter retries and idempotent Firestore upserts.
+              </p>
+              <div class="bp-meta">6 min deploy &middot; High feasibility</div>
+            </article>
+
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">RAG &middot; AlloyDB</span>
+                <span class="status status-progress">In Progress</span>
+              </div>
+              <h3>Hybrid Enterprise RAG with AlloyDB ScaNN</h3>
+              <p>
+                Eventarc ingestion combining pgvector ScaNN recall, lexical
+                search, and Vertex AI Ranking API with grounded citations.
+              </p>
+              <div class="bp-meta">18 min deploy &middot; Medium feasibility</div>
+            </article>
+
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">Cloud Run GPU</span>
+                <span class="status status-ready">Ready</span>
+              </div>
+              <h3>Scale-to-Zero Gemma 3 vLLM on Cloud Run L4</h3>
+              <p>
+                Open-weights inference streaming shards over GCS FUSE with IAM
+                protection for cost-controlled evaluation workloads.
+              </p>
+              <div class="bp-meta">10 min deploy &middot; High feasibility</div>
+            </article>
+
+            <article class="blueprint-card reveal">
+              <div class="bp-top">
+                <span class="tag">Memory &middot; ADK</span>
+                <span class="status status-new">New</span>
+              </div>
+              <h3>Long-Term Episodic Agent Memory Bank</h3>
+              <p>
+                Cross-session semantic memory consolidation with Firestore
+                vector recall and automatic TTL governance.
+              </p>
+              <div class="bp-meta">11 min deploy &middot; Medium feasibility</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Request Access (Owner Approval Gate) -->
+      <section id="request-access" class="section section-alt">
+        <div class="container access-grid">
+          <div class="access-copy reveal">
+            <span class="approval-pill">
+              Explicit Owner Approval Required
+            </span>
+            <h2 class="section-title">Request access to the live portal</h2>
+            <p class="section-lead">
+              The live portal at
+              <a
+                href="https://gemini.kubedog.dev"
+                target="_blank"
+                rel="noreferrer"
+                class="inline-link"
+              >
+                gemini.kubedog.dev
+              </a>
+              is locked behind Google Cloud Identity-Aware Proxy (IAP). Submit
+              your details below to open a verified access request —
+              <strong>Diego (<code>diegoopslabs</code>)</strong> reviews and
+              explicitly approves every request before IAP access is granted.
+            </p>
+
+            <ol class="approval-steps">
+              <li>
+                <strong>Submit Request</strong>
+                <span>Fill out the form to generate a structured access request in the owner's approval queue.</span>
+              </li>
+              <li>
+                <strong>Owner Review</strong>
+                <span>Your request enters <code>pending-approval</code>. Only Diego can apply the <code>approved</code> or <code>denied</code> decision.</span>
+              </li>
+              <li>
+                <strong>IAP Access Granted</strong>
+                <span>Once approved, your Google account is authorized on IAP for <code>https://gemini.kubedog.dev</code>.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="access-form-card reveal">
+            <form id="access-request-form" novalidate>
+              <div class="form-row">
+                <div class="field">
+                  <label for="fullName">Full Name</label>
+                  <span id="fullName-hint" class="field-hint">Your name for the approval log</span>
+                  <input
+                    id="fullName"
+                    name="fullName"
+                    type="text"
+                    required
+                    minlength="2"
+                    autocomplete="name"
+                    aria-describedby="fullName-hint"
+                    data-error="fullName-error"
+                    placeholder="Ada Lovelace"
+                  />
+                  <div id="fullName-error" class="error-msg">
+                    Please enter your full name (at least 2 characters).
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="email">Google Account Email</label>
+                  <span id="email-hint" class="field-hint">Format: you@domain.com (used for IAP)</span>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                    placeholder="you@organization.dev"
+                  />
+                  <div id="email-error" class="error-msg">
+                    Enter a valid email address in the format you@example.com.
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="organization">Organization / Role</label>
+                  <span id="organization-hint" class="field-hint">Team, company, or role</span>
+                  <input
+                    id="organization"
+                    name="organization"
+                    type="text"
+                    required
+                    minlength="2"
+                    autocomplete="organization"
+                    aria-describedby="organization-hint"
+                    data-error="organization-error"
+                    placeholder="Staff Cloud Architect"
+                  />
+                  <div id="organization-error" class="error-msg">
+                    Please enter your team or organization.
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="githubHandle">GitHub Username <span class="optional">(optional)</span></label>
+                  <span id="githubHandle-hint" class="field-hint">Without the @ symbol</span>
+                  <input
+                    id="githubHandle"
+                    name="githubHandle"
+                    type="text"
+                    autocomplete="username"
+                    aria-describedby="githubHandle-hint"
+                    placeholder="octocat"
+                  />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="reason">Why are you requesting access?</label>
+                <span id="reason-hint" class="field-hint">Share which blueprints, agents, or PoCs you want to explore (min 15 chars)</span>
+                <textarea
+                  id="reason"
+                  name="reason"
+                  rows="3"
+                  required
+                  minlength="15"
+                  aria-describedby="reason-hint"
+                  data-error="reason-error"
+                  placeholder="Interested in evaluating the ADK Scout/Architect pattern and Terraform IAP setup..."
+                ></textarea>
+                <div id="reason-error" class="error-msg">
+                  Please provide at least 15 characters describing your request.
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <p class="form-note">
+                  Opens a pre-filled GitHub access request in
+                  <code>diegoopslabs/gcp-ai-radar</code> awaiting Diego&apos;s
+                  approval.
+                </p>
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Continue to Approval Request
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+
+              <div id="submission-status" class="submission-status" role="status" hidden>
+                <strong>Access request prepared (Pending Owner Approval)</strong>
+                <p>
+                  Submit the pre-filled GitHub request so Diego receives your
+                  request for explicit review and approval:
+                </p>
+                <div class="submission-actions">
+                  <a
+                    id="github-issue-link"
+                    href="https://github.com/diegoopslabs/gcp-ai-radar/issues/new?template=access-request.yml"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn btn-primary"
+                  >
+                    Submit Request on GitHub &rarr;
+                  </a>
+                  <button type="button" id="copy-request-btn" class="btn btn-secondary">
+                    Copy Request Summary
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>GCP AI Radar</strong> &middot; Built by
+          <a
+            href="https://github.com/diegoopslabs"
+            target="_blank"
+            rel="noreferrer"
+          >
+            diegoopslabs
+          </a>
+        </div>
+        <div class="footer-links">
+          <a
+            href="https://github.com/diegoopslabs/gcp-ai-radar"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Repository
+          </a>
+          <a
+            href="https://github.com/diegoopslabs/gcp-ai-radar/blob/main/docs/ARCHITECTURE.md"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Architecture Docs
+          </a>
+          <a
+            href="https://gemini.kubedog.dev"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Live Portal (IAP)
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="a11y-announcer" aria-live="polite" class="visually-hidden"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

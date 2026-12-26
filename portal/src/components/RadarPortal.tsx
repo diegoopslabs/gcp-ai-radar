@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Radar, Search, ShieldCheck, Sparkles, X } from "lucide-react";
 import { PocCard } from "@/components/PocCard";
 import { PocDetailDrawer } from "@/components/PocDetailDrawer";
+import { PortalNav } from "@/components/PortalNav";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { AGENT_PATTERNS } from "@/data/sample-cards";
 import type {
@@ -16,11 +17,18 @@ import type {
 interface RadarPortalProps {
   initialCards: RadarCard[];
   iapUser: IapUser;
+  isAdmin?: boolean;
+  pendingCount?: number;
 }
 
 type PatternFilter = "All" | AgenticPattern;
 
-export function RadarPortal({ initialCards, iapUser }: RadarPortalProps) {
+export function RadarPortal({
+  initialCards,
+  iapUser,
+  isAdmin = false,
+  pendingCount = 0,
+}: RadarPortalProps) {
   const [cards, setCards] = useState<RadarCard[]>(initialCards);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedPattern, setSelectedPattern] = useState<PatternFilter>("All");
@@ -124,8 +132,9 @@ export function RadarPortal({ initialCards, iapUser }: RadarPortalProps) {
             </label>
           </div>
 
-          {/* Right Controls: Theme Toggle + IAP Badge */}
-          <div className="order-2 flex items-center gap-2.5 md:order-3">
+          {/* Right Controls: Nav + Theme Toggle + IAP Badge */}
+          <div className="order-2 flex flex-wrap items-center gap-2.5 md:order-3">
+            <PortalNav pendingCount={pendingCount} isAdmin={isAdmin} />
             <ThemeToggle />
             <div
               className="inline-flex items-center gap-2 rounded-full border border-[var(--radar-border)] bg-[var(--radar-surface-subtle)] py-1 pr-3 pl-2 text-xs"
