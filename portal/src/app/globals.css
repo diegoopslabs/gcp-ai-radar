@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Google Cloud / Material 3 Palette via light-dark() */
+  --radar-canvas: light-dark(#f8fafd, #0f172a);
+  --radar-surface: light-dark(#ffffff, #1e293b);
+  --radar-surface-subtle: light-dark(#f1f5fb, #162033);
+  --radar-surface-hover: light-dark(#eef4fc, #243249);
+  --radar-border: light-dark(#e0e3eb, #334155);
+  --radar-border-strong: light-dark(#c7d0e1, #475569);
+
+  --radar-text: light-dark(#1f2937, #f1f5f9);
+  --radar-text-muted: light-dark(#4b5563, #94a3b8);
+  --radar-text-subtle: light-dark(#64748b, #64748b);
+
+  --radar-blue: #1a73e8;
+  --radar-blue-hover: #1557b0;
+  --radar-blue-text: light-dark(#1a73e8, #60a5fa);
+  --radar-blue-tint: light-dark(#e8f0fe, rgba(26, 115, 232, 0.2));
+  --radar-blue-border: light-dark(#c2d7fa, rgba(96, 165, 250, 0.35));
+
+  --radar-green-text: light-dark(#137333, #4ade80);
+  --radar-green-tint: light-dark(#e6f4ea, rgba(34, 197, 94, 0.16));
+  --radar-green-border: light-dark(#b7dfc2, rgba(74, 222, 128, 0.3));
+
+  --radar-amber-text: light-dark(#b06000, #fbbf24);
+  --radar-amber-tint: light-dark(#fef7e0, rgba(245, 158, 11, 0.16));
+  --radar-amber-border: light-dark(#f7dc94, rgba(251, 191, 36, 0.3));
+}
+
+body {
+  background-color: var(--radar-canvas);
+  color: var(--radar-text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Native <dialog> slide-over drawer with top-layer animation & scroll containment */
+dialog.radar-drawer {
+  margin: 0 0 0 auto;
+  padding: 0;
+  width: min(100vw, 44rem);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border: none;
+  border-left: 1px solid var(--radar-border);
+  background-color: var(--radar-surface);
+  color: var(--radar-text);
+  box-shadow: -12px 0 36px rgb(15 23 42 / 0.18);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(2.5rem);
+  }
+}
+
+dialog.radar-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.radar-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.radar-drawer[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(2.5rem);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(15 23 42 / 0.45);
+    backdrop-filter: blur(2px);
+
+    @starting-style {
+      background-color: rgb(15 23 42 / 0);
+    }
+  }
+}
+
+dialog.radar-drawer::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(15 23 42 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.radar-drawer,
+  dialog.radar-drawer::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+/* Theme toggle icon visibility driven purely by resolved color-scheme */
+.theme-icon-to-light {
+  display: none;
+}
+
+.theme-icon-to-dark {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-light {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-to-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-light {
+  display: inline-flex;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon-to-dark {
+  display: none;
+}
+
+/* Mermaid SVG sizing */
+.mermaid-canvas svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}

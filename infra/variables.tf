@@ -1,0 +1,81 @@
+variable "project_id" {
+  description = "Target Google Cloud project ID."
+  type        = string
+}
+
+variable "project_number" {
+  description = "Google Cloud project number used to construct the IAP JWT audience."
+  type        = string
+}
+
+variable "region" {
+  description = "Primary Google Cloud region for Cloud Run, Artifact Registry, and Scheduler."
+  type        = string
+  default     = "us-central1"
+}
+
+variable "firestore_location" {
+  description = "Firestore Native database location (e.g., nam5 or us-central1)."
+  type        = string
+  default     = "nam5"
+}
+
+variable "domain_name" {
+  description = "Custom HTTPS domain fronting the IAP-protected portal load balancer."
+  type        = string
+}
+
+variable "github_org" {
+  description = "GitHub organization or owner allowed to authenticate via Workload Identity Federation."
+  type        = string
+  default     = "diegoopslabs"
+}
+
+variable "github_repo" {
+  description = "Primary GitHub repository name (without owner prefix)."
+  type        = string
+  default     = "gcp-ai-radar"
+}
+
+variable "portal_image" {
+  description = "Container image URI for the Next.js portal Cloud Run service."
+  type        = string
+  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+}
+
+variable "agents_image" {
+  description = "Container image URI for the Python ADK agents worker Cloud Run service."
+  type        = string
+  default     = "us-docker.pkg.dev/cloudrun/container/hello"
+}
+
+variable "iap_authorized_members" {
+  description = "IAM principals authorized to access the IAP-protected portal (e.g., user:alice@example.com)."
+  type        = list(string)
+  default     = []
+}
+
+variable "iap_oauth_client_id" {
+  description = "OAuth 2.0 client ID for Identity-Aware Proxy (leave empty to use IAP-managed OAuth when supported)."
+  type        = string
+  default     = ""
+}
+
+variable "iap_oauth_client_secret" {
+  description = "OAuth 2.0 client secret for Identity-Aware Proxy."
+  type        = string
+  sensitive   = true
+  default     = ""
+}
+
+variable "scheduler_cron" {
+  description = "Cron schedule for triggering the ADK Scout -> Architect curation pipeline."
+  type        = string
+  default     = "0 7 * * *"
+}
+
+variable "scheduler_time_zone" {
+  description = "IANA time zone for Cloud Scheduler."
+  type        = string
+  default     = "America/New_York"
+}

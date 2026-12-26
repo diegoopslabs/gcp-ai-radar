@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars locally (never commit terraform.tfvars with real IDs/secrets)
+
+project_id         = "your-gcp-project-id"
+project_number     = "000000000000"
+region             = "us-central1"
+firestore_location = "nam5"
+domain_name        = "ai-radar.example.com"
+
+github_org  = "diegoopslabs"
+github_repo = "gcp-ai-radar"
+
+portal_image = "us-central1-docker.pkg.dev/your-gcp-project-id/gcp-ai-radar/portal:latest"
+agents_image = "us-central1-docker.pkg.dev/your-gcp-project-id/gcp-ai-radar/agents:latest"
+
+iap_authorized_members = [
+  "user:developer@example.com",
+]
+
+# Populate via TF_VAR_iap_oauth_client_id and TF_VAR_iap_oauth_client_secret in CI/local shell
+iap_oauth_client_id     = ""
+iap_oauth_client_secret = ""
+
+scheduler_cron      = "0 7 * * *"
+scheduler_time_zone = "America/New_York"
