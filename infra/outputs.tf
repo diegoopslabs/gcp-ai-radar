@@ -37,3 +37,13 @@ output "curation_pubsub_topic" {
   description = "Pub/Sub topic receiving Cloud Scheduler curation triggers."
   value       = module.pubsub_scheduler.topic_id
 }
+
+output "openai_studio_service_uri" {
+  description = "Cloud Run URI for the OpenAI Architecture Studio service (when enabled)."
+  value       = module.cloud_run_iap.openai_studio_service_uri
+}
+
+output "openai_studio_iap_audience" {
+  description = "Expected IAP JWT audience for openai.kubedog.dev (when enabled)."
+  value       = module.cloud_run_iap.openai_studio_iap_audience
+}

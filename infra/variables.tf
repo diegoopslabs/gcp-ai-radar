@@ -43,6 +43,24 @@ variable "showcase_cname_target" {
   default     = "diegoopslabs.github.io"
 }
 
+variable "openai_studio_domain" {
+  description = "Optional custom HTTPS domain for the OpenAI Architecture Studio sharing the HTTPS Load Balancer."
+  type        = string
+  default     = ""
+}
+
+variable "openai_studio_dns_zone" {
+  description = "Optional Cloud DNS managed zone name for openai_studio_domain."
+  type        = string
+  default     = ""
+}
+
+variable "openai_studio_image" {
+  description = "Optional container image URI for the OpenAI Architecture Studio Cloud Run service."
+  type        = string
+  default     = ""
+}
+
 variable "github_org" {
   description = "GitHub organization or owner allowed to authenticate via Workload Identity Federation."
   type        = string

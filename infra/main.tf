@@ -62,6 +62,9 @@ module "cloud_run_iap" {
   dns_zone_name           = var.dns_zone_name
   showcase_domain         = var.showcase_domain
   showcase_cname_target   = var.showcase_cname_target
+  openai_studio_domain    = var.openai_studio_domain
+  openai_studio_dns_zone  = var.openai_studio_dns_zone
+  openai_studio_image     = var.openai_studio_image
   github_org              = var.github_org
   portal_image            = var.portal_image
   agents_image            = var.agents_image

@@ -8,6 +8,10 @@ domain_name        = "ai-radar.example.com"
 dns_zone_name      = ""
 showcase_domain    = ""
 
+openai_studio_domain   = ""
+openai_studio_dns_zone = ""
+openai_studio_image    = ""
+
 github_org  = "diegoopslabs"
 github_repo = "gcp-ai-radar"
 

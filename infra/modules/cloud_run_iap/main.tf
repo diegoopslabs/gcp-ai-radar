@@ -40,6 +40,21 @@ variable "showcase_cname_target" {
   default = "diegoopslabs.github.io"
 }
 
+variable "openai_studio_domain" {
+  type    = string
+  default = ""
+}
+
+variable "openai_studio_dns_zone" {
+  type    = string
+  default = ""
+}
+
+variable "openai_studio_image" {
+  type    = string
+  default = ""
+}
+
 variable "github_org" {
   type = string
 }
@@ -199,6 +214,12 @@ resource "google_cloud_run_v2_service" "portal" {
   depends_on = [
     google_secret_manager_secret_iam_member.portal_github_token,
   ]
+
+  lifecycle {
+    ignore_changes = [
+      template[0].containers[0].image,
+    ]
+  }
 }
 
 # Allow the IAP service agent to invoke the private Cloud Run portal behind the Load Balancer
@@ -338,6 +359,22 @@ resource "google_compute_url_map" "portal" {
   project         = var.project_id
   name            = "gcp-ai-radar-portal-urlmap"
   default_service = google_compute_backend_service.portal.id
+
+  dynamic "host_rule" {
+    for_each = var.openai_studio_domain != "" ? [1] : []
+    content {
+      hosts        = [var.openai_studio_domain]
+      path_matcher = "openai-studio"
+    }
+  }
+
+  dynamic "path_matcher" {
+    for_each = var.openai_studio_domain != "" ? [1] : []
+    content {
+      name            = "openai-studio"
+      default_service = google_compute_backend_service.openai_studio[0].id
+    }
+  }
 }
 
 resource "google_compute_managed_ssl_certificate" "portal" {
@@ -350,10 +387,13 @@ resource "google_compute_managed_ssl_certificate" "portal" {
 }
 
 resource "google_compute_target_https_proxy" "portal" {
-  project          = var.project_id
-  name             = "gcp-ai-radar-portal-https-proxy"
-  url_map          = google_compute_url_map.portal.id
-  ssl_certificates = [google_compute_managed_ssl_certificate.portal.id]
+  project = var.project_id
+  name    = "gcp-ai-radar-portal-https-proxy"
+  url_map = google_compute_url_map.portal.id
+  ssl_certificates = compact([
+    google_compute_managed_ssl_certificate.portal.id,
+    var.openai_studio_domain != "" ? google_compute_managed_ssl_certificate.openai_studio[0].id : "",
+  ])
 }
 
 resource "google_compute_global_forwarding_rule" "portal_https" {
@@ -394,6 +434,185 @@ resource "google_compute_global_forwarding_rule" "portal_http" {
   ip_address            = google_compute_global_address.portal.id
 }
 
+# Optional: OpenAI Architecture Studio sharing the External HTTPS Load Balancer + IAP
+locals {
+  enable_openai_studio = var.openai_studio_domain != "" && var.openai_studio_image != ""
+}
+
+resource "google_secret_manager_secret" "openai_api_key" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project   = var.project_id
+  secret_id = "ki-studio-openai-api-key"
+
+  replication {
+    auto {}
+  }
+
+  labels = {
+    app = "openai-architecture-studio"
+  }
+}
+
+resource "google_service_account" "openai_studio" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project      = var.project_id
+  account_id   = "openai-studio-runtime"
+  display_name = "OpenAI Architecture Studio Runtime SA"
+}
+
+resource "google_secret_manager_secret_iam_member" "openai_studio_key" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project   = var.project_id
+  secret_id = google_secret_manager_secret.openai_api_key[0].secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "serviceAccount:${google_service_account.openai_studio[0].email}"
+}
+
+resource "google_compute_region_network_endpoint_group" "openai_studio_neg" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project               = var.project_id
+  name                  = "openai-studio-neg"
+  region                = var.region
+  network_endpoint_type = "SERVERLESS"
+
+  cloud_run {
+    service = "openai-architecture-studio"
+  }
+}
+
+resource "google_compute_backend_service" "openai_studio" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project               = var.project_id
+  name                  = "openai-studio-backend"
+  protocol              = "HTTP"
+  load_balancing_scheme = "EXTERNAL_MANAGED"
+
+  backend {
+    group = google_compute_region_network_endpoint_group.openai_studio_neg[0].id
+  }
+
+  iap {
+    enabled              = true
+    oauth2_client_id     = var.iap_oauth_client_id != "" ? var.iap_oauth_client_id : null
+    oauth2_client_secret = var.iap_oauth_client_secret != "" ? var.iap_oauth_client_secret : null
+  }
+}
+
+resource "google_iap_web_backend_service_iam_member" "openai_studio_authorized" {
+  for_each = local.enable_openai_studio ? toset(var.iap_authorized_members) : toset([])
+
+  project             = var.project_id
+  web_backend_service = google_compute_backend_service.openai_studio[0].name
+  role                = "roles/iap.httpsResourceAccessor"
+  member              = each.value
+}
+
+resource "google_compute_managed_ssl_certificate" "openai_studio" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project = var.project_id
+  name    = "openai-studio-cert"
+
+  managed {
+    domains = [var.openai_studio_domain]
+  }
+}
+
+resource "google_dns_record_set" "openai_studio_a" {
+  count = local.enable_openai_studio && var.openai_studio_dns_zone != "" ? 1 : 0
+
+  project      = var.project_id
+  managed_zone = var.openai_studio_dns_zone
+  name         = "${trimsuffix(var.openai_studio_domain, ".")}."
+  type         = "A"
+  ttl          = 300
+  rrdatas      = [google_compute_global_address.portal.address]
+}
+
+resource "google_cloud_run_v2_service" "openai_studio" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project             = var.project_id
+  location            = var.region
+  name                = "openai-architecture-studio"
+  ingress             = "INGRESS_TRAFFIC_INTERNAL_LOAD_BALANCER"
+  deletion_protection = false
+
+  template {
+    service_account = google_service_account.openai_studio[0].email
+
+    scaling {
+      min_instance_count = 0
+      max_instance_count = 3
+    }
+
+    containers {
+      image = var.openai_studio_image
+
+      ports {
+        container_port = 8080
+      }
+
+      env {
+        name  = "IAP_ENABLED"
+        value = "true"
+      }
+
+      env {
+        name  = "ALLOWED_HOST"
+        value = var.openai_studio_domain
+      }
+
+      env {
+        name  = "IAP_AUDIENCE"
+        value = "/projects/${var.project_number}/global/backendServices/${google_compute_backend_service.openai_studio[0].generated_id}"
+      }
+
+      env {
+        name = "OPENAI_API_KEY"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.openai_api_key[0].secret_id
+            version = "latest"
+          }
+        }
+      }
+
+      resources {
+        limits = {
+          cpu    = "1"
+          memory = "512Mi"
+        }
+      }
+    }
+  }
+
+  depends_on = [
+    google_secret_manager_secret_iam_member.openai_studio_key,
+  ]
+
+  lifecycle {
+    ignore_changes = [
+      template[0].containers[0].image,
+    ]
+  }
+}
+
+resource "google_cloud_run_v2_service_iam_member" "iap_invokes_openai_studio" {
+  count = local.enable_openai_studio ? 1 : 0
+
+  project  = var.project_id
+  location = var.region
+  name     = google_cloud_run_v2_service.openai_studio[0].name
+  role     = "roles/run.invoker"
+  member   = "serviceAccount:${google_project_service_identity.iap.email}"
+}
+
 output "lb_ip_address" {
   value = google_compute_global_address.portal.address
 }
@@ -416,4 +635,12 @@ output "artifact_registry_repository" {
 
 output "iap_audience" {
   value = "/projects/${var.project_number}/global/backendServices/${google_compute_backend_service.portal.generated_id}"
+}
+
+output "openai_studio_service_uri" {
+  value = local.enable_openai_studio ? google_cloud_run_v2_service.openai_studio[0].uri : ""
+}
+
+output "openai_studio_iap_audience" {
+  value = local.enable_openai_studio ? "/projects/${var.project_number}/global/backendServices/${google_compute_backend_service.openai_studio[0].generated_id}" : ""
 }
