@@ -5,6 +5,7 @@
 - **Public DeepMind-Style Showcase & Access Request**: https://radar.gemini.kubedog.dev
 - **Live IAP-Protected Developer Portal**: https://gemini.kubedog.dev *(requires explicit owner approval)*
 - **Deep-Dive Architecture & Runbooks**: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- **How AI Works Here & GCP AI Options Guide**: [docs/GCP_AI_GUIDE.md](./docs/GCP_AI_GUIDE.md)
 - **Reproducible Prompt Playbook**: [docs/PROMPTS.md](./docs/PROMPTS.md) *(companion to [`AGENTS.md`](./AGENTS.md))*
 
 ---
@@ -92,6 +93,7 @@ sequenceDiagram
 | [`infra/`](./infra) | Terraform (`>= 1.8`, `google` & `google-beta`) | Modular GCP infrastructure: Cloud Run v2, External HTTPS LB + IAP + Google-managed SSL, Cloud DNS, Firestore Native, Pub/Sub + DLQ + Cloud Scheduler, Secret Manager, and Workload Identity Federation (`diegoopslabs/*`). |
 | [`.github/workflows/`](./.github/workflows) | GitHub Actions | `deploy-portal.yml` (keyless OIDC build & Cloud Run deploy), `deploy-pages.yml` (GitHub Pages showcase deploy), and `access-request-approval.yml` (owner-only approval enforcement). |
 | [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Markdown + Mermaid | Detailed sequence diagrams, security controls, IAM matrix, and operational runbooks. |
+| [`docs/GCP_AI_GUIDE.md`](./docs/GCP_AI_GUIDE.md) | Markdown + Mermaid | Explains how AI is used across the solution and maps the 5 layers of Google Cloud AI tools & options. |
 | [`docs/PROMPTS.md`](./docs/PROMPTS.md) | Markdown | Companion prompt playbook (master prompt + 6 phased prompts + gotchas) to recreate the entire project alongside [`AGENTS.md`](./AGENTS.md). |
 
 ---

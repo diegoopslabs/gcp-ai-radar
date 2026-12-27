@@ -5,6 +5,32 @@ const REPO_ISSUES_URL =
   "https://github.com/diegoopslabs/gcp-ai-radar/issues/new";
 
 const DIAGRAMS = {
+  ai_flow: {
+    caption:
+      "How AI powers GCP AI Radar end-to-end: Gemini Flash triages raw ecosystem feeds, Gemini Pro synthesizes validated blueprints, and humans approve every deployment behind IAP.",
+    source: `flowchart TB
+  subgraph Trigger["1. Autonomous Trigger"]
+    Feeds["Google AI, Cloud & ADK Feeds"]
+    Sched["Cloud Scheduler -> Pub/Sub OIDC"]
+  end
+  subgraph AI["2. Dual-Tier AI Reasoning (Google ADK)"]
+    Scout["Scout Agent (Gemini Flash) — Fast Triage & Filtering"]
+    Arch["Architect Agent (Gemini Pro) — Patterns & Mermaid Synthesis"]
+    Check["Deterministic Tool — Schema & Mermaid Validation"]
+    Scout -->|"Top 3-5 Signals"| Arch
+    Arch --> Check
+  end
+  subgraph Gate["3. Zero-Trust Store & Human Execution"]
+    FS[("Firestore Native")]
+    IAP["Google Cloud IAP"]
+    Portal["Portal (gemini.kubedog.dev) -> 1-Click GitHub PoC"]
+  end
+  Feeds --> Scout
+  Sched --> Scout
+  Check --> FS
+  FS --> Portal
+  IAP --> Portal`,
+  },
   platform: {
     caption:
       "End-to-end Google Cloud topology: Cloud DNS and External HTTPS Load Balancer with Identity-Aware Proxy fronting the Cloud Run portal, backed by Firestore, Secret Manager, Pub/Sub, Cloud Scheduler, and keyless GitHub Actions OIDC.",
@@ -55,7 +81,7 @@ const DIAGRAMS = {
   },
 };
 
-let activeDiagramKey = "platform";
+let activeDiagramKey = "ai_flow";
 let renderCounter = 0;
 let showingSource = false;
 

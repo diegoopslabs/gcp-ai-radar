@@ -51,6 +51,7 @@
         <nav class="nav-links" aria-label="Primary navigation">
           <a href="#idea">The Idea</a>
           <a href="#architecture">Architecture</a>
+          <a href="#gcp-ai-stack">GCP AI Stack</a>
           <a href="#patterns">Blueprints</a>
           <a href="#request-access">Request Access</a>
         </nav>
@@ -234,6 +235,15 @@
                 role="tab"
                 class="tab-btn is-active"
                 aria-selected="true"
+                data-diagram="ai_flow"
+              >
+                How AI Works Here
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                aria-selected="false"
                 data-diagram="platform"
               >
                 Platform Architecture
@@ -260,9 +270,8 @@
           </div>
 
           <p id="diagram-caption" class="diagram-caption">
-            End-to-end Google Cloud topology: Cloud DNS and External HTTPS Load
-            Balancer with IAP fronting the Cloud Run portal, backed by Firestore,
-            Secret Manager, Pub/Sub, Cloud Scheduler, and GitHub OIDC.
+            How AI powers GCP AI Radar end-to-end: Gemini Flash triages raw ecosystem feeds,
+            Gemini Pro synthesizes validated blueprints, and humans approve execution behind IAP.
           </p>
 
           <div class="diagram-shell reveal">
@@ -292,8 +301,117 @@
         </div>
       </section>
 
+      <!-- Google Cloud AI Tools & Options Guide -->
+      <section id="gcp-ai-stack" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="section-kicker">Google Cloud AI Ecosystem</p>
+            <h2 class="section-title">
+              How GCP AI tools work &amp; what options Google Cloud provides
+            </h2>
+            <p class="section-lead">
+              Google Cloud organizes AI into five composable layers — from
+              foundation models in Vertex AI to open agent protocols, serverless
+              runtimes, vector data stores, and Zero-Trust security. Here is how
+              each layer works and which options fit each use case.
+            </p>
+          </div>
+
+          <div class="stack-grid">
+            <article class="stack-card reveal">
+              <div class="stack-header">
+                <span class="pillar-num">Layer 01</span>
+                <span class="stack-tag">Vertex AI Model Garden</span>
+              </div>
+              <h3>Foundation Models</h3>
+              <p>
+                Access Google&apos;s <strong>Gemini</strong> family via IAM
+                without managing GPU clusters, alongside open-weights
+                <strong>Gemma</strong> and partner models (Claude, Llama,
+                Mistral) plus <strong>Imagen</strong> &amp; <strong>Veo</strong>.
+              </p>
+              <ul class="stack-list">
+                <li><strong>Gemini Flash:</strong> Fast, low-cost triage (used in our Scout Agent).</li>
+                <li><strong>Gemini Pro:</strong> Deep reasoning &amp; diagrams (used in our Architect Agent).</li>
+                <li><strong>Gemma Open Weights:</strong> Self-hostable on Cloud Run L4 GPUs.</li>
+              </ul>
+            </article>
+
+            <article class="stack-card reveal">
+              <div class="stack-header">
+                <span class="pillar-num">Layer 02</span>
+                <span class="stack-tag">Frameworks &amp; Protocols</span>
+              </div>
+              <h3>Agent Orchestration (ADK, MCP, A2A)</h3>
+              <p>
+                Move beyond single prompts with structured multi-agent workflows
+                and open interoperability standards backed by Google.
+              </p>
+              <ul class="stack-list">
+                <li><strong>Google ADK:</strong> Code-first <code>LlmAgent</code> &amp; <code>SequentialAgent</code> pipelines (used in <code>/agents</code>).</li>
+                <li><strong>MCP Toolbox:</strong> Governed agent access to BigQuery, Cloud SQL &amp; AlloyDB.</li>
+                <li><strong>A2A Protocol:</strong> Cross-team agent discovery via signed Agent Cards.</li>
+              </ul>
+            </article>
+
+            <article class="stack-card reveal">
+              <div class="stack-header">
+                <span class="pillar-num">Layer 03</span>
+                <span class="stack-tag">Serverless &amp; Managed</span>
+              </div>
+              <h3>Agent Runtimes &amp; AI Compute</h3>
+              <p>
+                Choose the operational model that matches your traffic pattern —
+                from scale-to-zero containers to managed agent hosting and full
+                GPU/TPU clusters.
+              </p>
+              <ul class="stack-list">
+                <li><strong>Cloud Run (CPU &amp; L4 GPUs):</strong> Scale-to-zero portals, ADK workers &amp; vLLM (used here).</li>
+                <li><strong>Vertex AI Agent Engine:</strong> Managed agent hosting, evals, tracing &amp; Memory Bank.</li>
+                <li><strong>GKE Autopilot:</strong> Full Kubernetes control for high-QPS inference &amp; fine-tuning.</li>
+              </ul>
+            </article>
+
+            <article class="stack-card reveal">
+              <div class="stack-header">
+                <span class="pillar-num">Layer 04</span>
+                <span class="stack-tag">RAG &amp; Memory</span>
+              </div>
+              <h3>Grounding, Vector Data &amp; Memory</h3>
+              <p>
+                Ground LLM outputs in live enterprise data to reduce
+                hallucinations and give agents durable cross-session memory.
+              </p>
+              <ul class="stack-list">
+                <li><strong>Firestore Native (+ Vector):</strong> Serverless cards, queues &amp; episodic memory (used here).</li>
+                <li><strong>AlloyDB ScaNN + Vertex Ranking:</strong> High-recall hybrid enterprise RAG.</li>
+                <li><strong>Vertex AI Search &amp; BigQuery AI:</strong> Turnkey grounding &amp; SQL-native Gemini prompts.</li>
+              </ul>
+            </article>
+
+            <article class="stack-card reveal">
+              <div class="stack-header">
+                <span class="pillar-num">Layer 05</span>
+                <span class="stack-tag">Zero-Trust Ops</span>
+              </div>
+              <h3>Security, Guardrails &amp; Eventing</h3>
+              <p>
+                Production AI requires strict identity, keyless CI/CD, and
+                controlled automation so unauthorized users can never trigger
+                cloud spend.
+              </p>
+              <ul class="stack-list">
+                <li><strong>Identity-Aware Proxy (IAP):</strong> Edge OAuth gate in front of Cloud Run (used here).</li>
+                <li><strong>WIF + Secret Manager:</strong> Zero static JSON keys for GitHub Actions &amp; runtime secrets.</li>
+                <li><strong>Model Armor + Cloud Scheduler/Pub/Sub:</strong> Safety filtering &amp; scheduled event triggers.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Curated Agentic Patterns Preview -->
-      <section id="patterns" class="section">
+      <section id="patterns" class="section section-alt">
         <div class="container">
           <div class="section-head reveal">
             <p class="section-kicker">Curated Blueprint Catalog</p>
@@ -578,6 +696,13 @@
             rel="noreferrer"
           >
             Repository
+          </a>
+          <a
+            href="https://github.com/diegoopslabs/gcp-ai-radar/blob/main/docs/GCP_AI_GUIDE.md"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GCP AI Guide
           </a>
           <a
             href="https://github.com/diegoopslabs/gcp-ai-radar/blob/main/docs/ARCHITECTURE.md"
