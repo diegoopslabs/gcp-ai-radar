@@ -55,6 +55,15 @@ variable "openai_studio_image" {
   default = ""
 }
 
+variable "shared_sites" {
+  description = "Other sites on this load balancer, each with a domain and a backend service from the same organization. The backend's own project handles sign-in."
+  type = map(object({
+    domain          = string
+    backend_service = string
+  }))
+  default = {}
+}
+
 variable "github_org" {
   type = string
 }
@@ -375,6 +384,33 @@ resource "google_compute_url_map" "portal" {
       default_service = google_compute_backend_service.openai_studio[0].id
     }
   }
+
+  dynamic "host_rule" {
+    for_each = var.shared_sites
+    content {
+      hosts        = [host_rule.value.domain]
+      path_matcher = host_rule.key
+    }
+  }
+
+  dynamic "path_matcher" {
+    for_each = var.shared_sites
+    content {
+      name            = path_matcher.key
+      default_service = path_matcher.value.backend_service
+    }
+  }
+}
+
+resource "google_compute_managed_ssl_certificate" "shared_site" {
+  for_each = var.shared_sites
+
+  project = var.project_id
+  name    = "${each.key}-cert"
+
+  managed {
+    domains = [each.value.domain]
+  }
 }
 
 resource "google_compute_managed_ssl_certificate" "portal" {
@@ -390,10 +426,13 @@ resource "google_compute_target_https_proxy" "portal" {
   project = var.project_id
   name    = "gcp-ai-radar-portal-https-proxy"
   url_map = google_compute_url_map.portal.id
-  ssl_certificates = compact([
-    google_compute_managed_ssl_certificate.portal.id,
-    var.openai_studio_domain != "" ? google_compute_managed_ssl_certificate.openai_studio[0].id : "",
-  ])
+  ssl_certificates = concat(
+    compact([
+      google_compute_managed_ssl_certificate.portal.id,
+      var.openai_studio_domain != "" ? google_compute_managed_ssl_certificate.openai_studio[0].id : "",
+    ]),
+    [for cert in google_compute_managed_ssl_certificate.shared_site : cert.id],
+  )
 }
 
 resource "google_compute_global_forwarding_rule" "portal_https" {

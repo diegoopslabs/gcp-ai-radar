@@ -65,6 +65,7 @@ module "cloud_run_iap" {
   openai_studio_domain    = var.openai_studio_domain
   openai_studio_dns_zone  = var.openai_studio_dns_zone
   openai_studio_image     = var.openai_studio_image
+  shared_sites            = var.shared_sites
   github_org              = var.github_org
   portal_image            = var.portal_image
   agents_image            = var.agents_image

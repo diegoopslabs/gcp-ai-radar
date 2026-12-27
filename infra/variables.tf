@@ -115,3 +115,12 @@ variable "scheduler_time_zone" {
   type        = string
   default     = "America/New_York"
 }
+
+variable "shared_sites" {
+  description = "Other sites on this load balancer, each with a domain and a backend service from the same organization. The backend's own project handles sign-in."
+  type = map(object({
+    domain          = string
+    backend_service = string
+  }))
+  default = {}
+}
