@@ -136,12 +136,16 @@ uv run uvicorn pipeline:app --reload --port 8081
 cd infra
 cp terraform.tfvars.example terraform.tfvars
 # Edit terraform.tfvars with your GCP project ID, project number, domain, and IAP members
+cp backend.hcl.example backend.hcl
+# Edit backend.hcl with your private state bucket
 terraform fmt -check -recursive
-terraform init
+terraform init -backend-config=backend.hcl
 terraform validate
 terraform plan
 terraform apply
 ```
+
+To plan and apply from GitHub with an approval step, see [`infra/bootstrap`](./infra/bootstrap/README.md).
 
 ### 4. GitHub Actions CI/CD Secrets
 

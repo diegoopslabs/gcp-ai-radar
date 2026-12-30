@@ -27,9 +27,8 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 *.tfplan
-infra/backend.hcl
+backend.hcl
 .terraform/
-.terraform.lock.hcl
 
 # OS & IDE
 .DS_Store

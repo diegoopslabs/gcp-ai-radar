@@ -1,0 +1,9 @@
+target_project_id   = "your-gcp-project-id"
+pipeline_project_id = "your-separate-pipeline-project-id"
+state_bucket        = "your-terraform-state-bucket"
+
+runtime_service_accounts = [
+  "ai-radar-portal",
+  "ai-radar-agents",
+  "ai-radar-pubsub-push",
+]
