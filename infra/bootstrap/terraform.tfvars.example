@@ -15,4 +15,6 @@ runtime_service_accounts = [
 #   region                  = "us-central1"
 #   service                 = "your-dashboard-service"
 #   runtime_service_account = "your-runtime-account-id"
+#   feed_job                = "your-optional-job"
+#   feed_service_account    = "your-job-account-id"
 # }

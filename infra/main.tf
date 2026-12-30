@@ -72,6 +72,7 @@ module "cloud_run_iap" {
   industrial_dashboards_image         = var.industrial_dashboards_image
   industrial_dashboards_drive_file_id = var.industrial_dashboards_drive_file_id
   industrial_dashboards_members       = var.industrial_dashboards_members
+  industrial_dashboards_feed          = var.industrial_dashboards_feed
   github_org                          = var.github_org
   portal_image                        = var.portal_image
   agents_image                        = var.agents_image

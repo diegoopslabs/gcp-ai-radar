@@ -1,8 +1,9 @@
 # Keyless deploys for the dashboard's own repository. It can push images to one
-# registry and update one Cloud Run service, and nothing else.
+# registry, update one Cloud Run service and optionally one job, and nothing else.
 
 locals {
-  dashboard = var.dashboard_deploy == null ? {} : { this = var.dashboard_deploy }
+  dashboard      = var.dashboard_deploy == null ? {} : { this = var.dashboard_deploy }
+  dashboard_feed = { for key, value in local.dashboard : key => value if value.feed_job != null && value.feed_service_account != null }
 }
 
 resource "google_iam_workload_identity_pool" "dashboard" {
@@ -107,6 +108,38 @@ resource "google_service_account_iam_member" "dashboard_acts_as_runtime" {
   for_each = local.dashboard
 
   service_account_id = "projects/${var.target_project_id}/serviceAccounts/${each.value.runtime_service_account}@${var.target_project_id}.iam.gserviceaccount.com"
+  role               = "roles/iam.serviceAccountUser"
+  member             = google_service_account.dashboard_deployer[each.key].member
+}
+
+# The scheduled job runs the same image as the service
+resource "google_project_iam_custom_role" "dashboard_job_deployer" {
+  for_each = local.dashboard_feed
+
+  project     = var.target_project_id
+  role_id     = "dashboardJobDeployer"
+  title       = "Dashboard Job Deployer"
+  description = "Updates an existing Cloud Run job. Granted on one job only."
+  permissions = [
+    "run.jobs.get",
+    "run.jobs.update",
+  ]
+}
+
+resource "google_cloud_run_v2_job_iam_member" "dashboard_deploys_job" {
+  for_each = local.dashboard_feed
+
+  project  = var.target_project_id
+  location = each.value.region
+  name     = each.value.feed_job
+  role     = google_project_iam_custom_role.dashboard_job_deployer[each.key].id
+  member   = google_service_account.dashboard_deployer[each.key].member
+}
+
+resource "google_service_account_iam_member" "dashboard_acts_as_feed" {
+  for_each = local.dashboard_feed
+
+  service_account_id = "projects/${var.target_project_id}/serviceAccounts/${each.value.feed_service_account}@${var.target_project_id}.iam.gserviceaccount.com"
   role               = "roles/iam.serviceAccountUser"
   member             = google_service_account.dashboard_deployer[each.key].member
 }

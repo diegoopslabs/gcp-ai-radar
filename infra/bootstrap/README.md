@@ -20,4 +20,4 @@ Changes marked *owner only* are never applied by the pipeline. Run those from `i
 
 ## Dashboard deploys
 
-Set `dashboard_deploy` to let a separate repository deploy its own Cloud Run service. Its account can only push to its own image registry, update that one service and act as that service's runtime account. It accepts sign-ins only from that repository's named workflow on `main`. The `dashboard_deploy` output has the values for that repository's GitHub variables.
+Set `dashboard_deploy` to let a separate repository deploy its own Cloud Run service. Its account can only push to its own image registry, update that one service and act as that service's runtime account. With `feed_job` and `feed_service_account` set, it can do the same for one scheduled job. It accepts sign-ins only from that repository's named workflow on `main`. The `dashboard_deploy` output has the values for that repository's GitHub variables.

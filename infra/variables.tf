@@ -154,3 +154,13 @@ variable "industrial_dashboards_members" {
   type        = list(string)
   default     = []
 }
+
+variable "industrial_dashboards_feed" {
+  description = "Optional scheduled job that adds new readings to the Industrial Dashboards workbook. Share the file with its service account as an editor. It starts paused unless paused is false."
+  type = object({
+    schedule  = string
+    time_zone = string
+    paused    = optional(bool, true)
+  })
+  default = null
+}

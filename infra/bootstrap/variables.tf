@@ -55,6 +55,8 @@ variable "dashboard_deploy" {
     region                  = string
     service                 = string
     runtime_service_account = string
+    feed_job                = optional(string)
+    feed_service_account    = optional(string)
   })
   default = null
 }
