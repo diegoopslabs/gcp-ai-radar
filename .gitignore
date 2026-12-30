@@ -26,6 +26,7 @@ __pycache__/
 !terraform.tfvars.example
 *.tfstate
 *.tfstate.*
+*.tfplan
 .terraform/
 .terraform.lock.hcl
 

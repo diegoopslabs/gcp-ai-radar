@@ -28,3 +28,10 @@ iap_oauth_client_secret = ""
 
 scheduler_cron      = "0 7 * * *"
 scheduler_time_zone = "America/New_York"
+
+# Optional: Industrial Dashboards on the same load balancer
+industrial_dashboards_domain        = ""
+industrial_dashboards_dns_zone      = ""
+industrial_dashboards_image         = ""
+industrial_dashboards_drive_file_id = ""
+industrial_dashboards_members       = []

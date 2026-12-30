@@ -124,3 +124,33 @@ variable "shared_sites" {
   }))
   default = {}
 }
+
+variable "industrial_dashboards_domain" {
+  description = "Optional custom HTTPS domain for Industrial Dashboards sharing the HTTPS Load Balancer."
+  type        = string
+  default     = ""
+}
+
+variable "industrial_dashboards_dns_zone" {
+  description = "Optional Cloud DNS managed zone name for industrial_dashboards_domain."
+  type        = string
+  default     = ""
+}
+
+variable "industrial_dashboards_image" {
+  description = "Optional container image URI for the Industrial Dashboards Cloud Run service."
+  type        = string
+  default     = ""
+}
+
+variable "industrial_dashboards_drive_file_id" {
+  description = "Google Drive file ID of the workbook Industrial Dashboards reads. Share the file with the runtime service account."
+  type        = string
+  default     = ""
+}
+
+variable "industrial_dashboards_members" {
+  description = "IAM principals authorized to access Industrial Dashboards through IAP."
+  type        = list(string)
+  default     = []
+}

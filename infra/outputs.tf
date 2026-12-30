@@ -47,3 +47,8 @@ output "openai_studio_iap_audience" {
   description = "Expected IAP JWT audience for openai.kubedog.dev (when enabled)."
   value       = module.cloud_run_iap.openai_studio_iap_audience
 }
+
+output "industrial_dashboards_service_account" {
+  description = "Runtime service account for Industrial Dashboards (share the Drive workbook with it)."
+  value       = module.cloud_run_iap.industrial_dashboards_service_account
+}
