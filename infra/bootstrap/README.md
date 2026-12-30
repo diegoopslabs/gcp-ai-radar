@@ -17,3 +17,7 @@
 The public log shows only counts and resource addresses, with instance keys hidden. Read the full plan in the bucket at the path the log prints before approving. A waiting run blocks newer ones, so reject it if it is out of date.
 
 Changes marked *owner only* are never applied by the pipeline. Run those from `infra/` yourself.
+
+## Dashboard deploys
+
+Set `dashboard_deploy` to let a separate repository deploy its own Cloud Run service. Its account can only push to its own image registry, update that one service and act as that service's runtime account. It accepts sign-ins only from that repository's named workflow on `main`. The `dashboard_deploy` output has the values for that repository's GitHub variables.

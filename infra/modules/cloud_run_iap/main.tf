@@ -833,6 +833,10 @@ resource "google_cloud_run_v2_service" "industrial_dashboards" {
   lifecycle {
     ignore_changes = [
       scaling,
+      # The dashboard's own GitHub workflow deploys new images
+      template[0].containers[0].image,
+      client,
+      client_version,
     ]
   }
 }
