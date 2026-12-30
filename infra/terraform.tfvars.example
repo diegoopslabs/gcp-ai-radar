@@ -36,7 +36,7 @@ industrial_dashboards_image         = ""
 industrial_dashboards_drive_file_id = ""
 industrial_dashboards_members       = []
 # industrial_dashboards_feed = {
-#   schedule  = "*/5 * * * *"
+#   schedule  = "*/15 * * * *"
 #   time_zone = "Etc/UTC"
 #   paused    = true
 # }
