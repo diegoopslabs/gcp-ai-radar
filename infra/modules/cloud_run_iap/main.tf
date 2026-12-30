@@ -821,6 +821,12 @@ resource "google_cloud_run_v2_service" "industrial_dashboards" {
       }
     }
   }
+
+  lifecycle {
+    ignore_changes = [
+      scaling,
+    ]
+  }
 }
 
 resource "google_cloud_run_v2_service_iam_member" "iap_invokes_industrial_dashboards" {
