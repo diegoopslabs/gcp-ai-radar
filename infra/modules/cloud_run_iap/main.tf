@@ -751,6 +751,14 @@ resource "google_compute_backend_service" "industrial_dashboards" {
     oauth2_client_id     = var.iap_oauth_client_id != "" ? var.iap_oauth_client_id : null
     oauth2_client_secret = var.iap_oauth_client_secret != "" ? var.iap_oauth_client_secret : null
   }
+
+  # A sign-in client for this site alone is set outside Terraform
+  lifecycle {
+    ignore_changes = [
+      iap[0].oauth2_client_id,
+      iap[0].oauth2_client_secret,
+    ]
+  }
 }
 
 resource "google_iap_web_backend_service_iam_member" "industrial_dashboards_authorized" {
