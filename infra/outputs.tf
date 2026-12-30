@@ -52,3 +52,8 @@ output "industrial_dashboards_service_account" {
   description = "Runtime service account for Industrial Dashboards (share the Drive workbook with it)."
   value       = module.cloud_run_iap.industrial_dashboards_service_account
 }
+
+output "industrial_dashboards_feed_service_account" {
+  description = "Share the Industrial Dashboards workbook with this account as an editor."
+  value       = module.cloud_run_iap.industrial_dashboards_feed_service_account
+}

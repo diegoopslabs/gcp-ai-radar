@@ -7,3 +7,14 @@ runtime_service_accounts = [
   "ai-radar-agents",
   "ai-radar-pubsub-push",
 ]
+
+# Optional: lets one GitHub repository deploy one Cloud Run service
+# dashboard_deploy = {
+#   github_repository_id    = "123456789"
+#   github_workflow_ref     = "your-org/your-dashboard/.github/workflows/dashboard.yml@refs/heads/main"
+#   region                  = "us-central1"
+#   service                 = "your-dashboard-service"
+#   runtime_service_account = "your-runtime-account-id"
+#   feed_job                = "your-optional-job"
+#   feed_service_account    = "your-job-account-id"
+# }

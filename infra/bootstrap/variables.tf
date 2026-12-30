@@ -46,3 +46,17 @@ variable "github_workflow_ref" {
   type        = string
   default     = "diegoopslabs/gcp-ai-radar/.github/workflows/terraform.yml@refs/heads/main"
 }
+
+variable "dashboard_deploy" {
+  description = "Lets one GitHub repository deploy one Cloud Run service in the target project. Leave null to skip."
+  type = object({
+    github_repository_id    = string
+    github_workflow_ref     = string
+    region                  = string
+    service                 = string
+    runtime_service_account = string
+    feed_job                = optional(string)
+    feed_service_account    = optional(string)
+  })
+  default = null
+}
